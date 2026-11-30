@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>voicechat</title>
+  <meta name="description" content="Peer-to-peer voice rooms. No accounts, no server.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23111'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <section id="home" class="view">
+      <header class="intro">
+        <h1>voicechat</h1>
+        <p class="muted">Peer-to-peer voice rooms. No accounts, no server: everyone in the room is a host, and the room lives as long as someone is in it.</p>
+      </header>
+
+      <p id="home-note" class="note" role="status" hidden></p>
+
+      <label class="field">
+        <span>Your name</span>
+        <input id="name" maxlength="32" autocomplete="nickname" spellcheck="false">
+      </label>
+
+      <form id="join-form" class="block" hidden>
+        <h2>Join room <span id="join-code-label" class="code"></span></h2>
+        <label class="field" id="join-pw-field">
+          <span>Password <em id="join-pw-hint">if the room has one</em></span>
+          <input id="join-pw" type="password" autocomplete="off">
+        </label>
+        <div class="row">
+          <button class="primary" type="submit">Join</button>
+          <button class="link" type="button" id="new-instead">or start a new room</button>
+        </div>
+      </form>
+
+      <form id="create-form" class="block">
+        <h2>New room</h2>
+        <label class="field">
+          <span>Password <em>optional</em></span>
+          <input id="create-pw" type="password" autocomplete="new-password">
+        </label>
+        <button class="primary" type="submit">Create room</button>
+      </form>
+
+      <form id="code-form" class="block">
+        <h2>Have a code?</h2>
+        <label class="field">
+          <span>Room code or link</span>
+          <input id="code" placeholder="xxxx-xxxx-xxxx" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </label>
+        <button type="submit">Continue</button>
+      </form>
+    </section>
+
+    <section id="room" class="view" hidden>
+      <header class="bar">
+        <div class="where">
+          <span class="brand">voicechat</span>
+          <span id="room-code" class="code"></span>
+          <span id="room-lock" class="tag" hidden>password</span>
+        </div>
+        <div class="row">
+          <button id="mute" class="primary" aria-pressed="false" title="Shortcut: M">Mute</button>
+          <button id="settings-toggle" aria-expanded="false" aria-controls="settings">Settings</button>
+          <button id="copy">Copy link</button>
+          <button id="leave">Leave</button>
+        </div>
+      </header>
+
+      <div id="settings" hidden>
+        <label class="field">
+          <span>Your name</span>
+          <input id="room-name" maxlength="32" autocomplete="nickname" spellcheck="false">
+        </label>
+
+        <label class="field">
+          <span>Microphone</span>
+          <select id="mic-select"></select>
+        </label>
+
+        <div class="field">
+          <label for="sens">Mic sensitivity <span id="sens-val"></span></label>
+          <div class="meter" aria-hidden="true"><div id="meter-fill"></div><div id="meter-mark"></div></div>
+          <input id="sens" type="range" min="0" max="100" step="1">
+          <p class="muted small">Only sound louder than the marker is sent. Drag it to 0 to always send.</p>
+        </div>
+      </div>
+
+      <p id="status" class="muted small" role="status"></p>
+
+      <div class="cols">
+        <section class="panel">
+          <h2>People <span id="count" class="muted"></span></h2>
+          <ul id="people"></ul>
+        </section>
+
+        <section class="panel chat">
+          <h2>Chat</h2>
+          <ol id="log" aria-live="polite"></ol>
+          <form id="chat-form" class="row">
+            <input id="chat-input" class="grow" maxlength="1000" placeholder="Message" autocomplete="off" aria-label="Message">
+            <button type="submit">Send</button>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
